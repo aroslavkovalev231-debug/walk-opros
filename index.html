@@ -300,7 +300,7 @@
 📅 <b>Когда:</b> ${answers.when}
 🍕 <b>Трапеза:</b> ${answers.food}`;
 
-    fetch("https://api.telegram.org/bot9295347883:AAEeVERQJ7HLZortfon1cNiiLJiPB_ulWIw", {
+    fetch("https://api.telegram.org/bot9295347883:AAEeVERQJ7HLZortfon1cNiiLJiPB_ulWIw/sendMessage", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ chat_id: 1906000901, text: text, parse_mode: "HTML" })
