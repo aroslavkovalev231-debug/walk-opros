@@ -162,7 +162,7 @@
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
     gap: 14px;
     text-align: left;
-    max-height: 62vh;
+    max-height: 70vh;
     overflow-y: auto;
     padding-right: 4px;
   }
@@ -272,28 +272,15 @@
   <div class="step active" id="step1">
     <h2>1) Пойдешь кататься на коньках?</h2>
     <div class="btn-group" id="group1">
-      <button type="button" class="btn-success" onclick="goToStep(2)">Да</button>
+      <button type="button" class="btn-success" onclick="goToStep('rinks')">Да</button>
       <button type="button" class="evade-btn" data-type="overload">Скорее всего да</button>
       <button type="button" class="evade-btn" data-type="overload">Скорее всего нет</button>
       <button type="button" class="evade-btn" data-type="overload">Нет</button>
     </div>
   </div>
 
-  <!-- Шаг 2 -->
-  <div class="step" id="step2">
-    <h2>2) Где будем кататься?</h2>
-    <div class="btn-group compact" id="group2">
-      <button type="button" onclick="selectOption(2,'В твоем районе',this)">В твоем районе</button>
-      <button type="button" onclick="selectOption(2,'У меня на районе',this)">У меня на районе</button>
-      <button type="button" onclick="toggleCustomInput(2)">Свой вариант</button>
-      <input type="text" id="custom2" class="input-extra" placeholder="Впишите свой вариант...">
-      <button type="button" class="next-btn" onclick="submitStep2()">Далее</button>
-    </div>
-  </div>
-
-  <!-- Шаг 2.5: Каталог бесплатных катков -->
+  <!-- Шаг 2: Сразу список катков без заголовка-вопроса -->
   <div class="step" id="stepRinks">
-    <h2>❄️ Выберите каток из списка</h2>
     <div class="rinks-controls">
       <div class="metro-row">
         <input type="text" id="metroInput" class="metro-input" list="metroStationsList" placeholder="🚇 Введите или выберите станцию метро">
@@ -367,7 +354,6 @@
   }
 
   let answers = {
-    where: '',
     rink: '',
     when: '',
     willEat: '',
@@ -448,41 +434,20 @@
     });
   });
 
-  // Шаги 2 и 3
+  function selectRink(rinkName) {
+    answers.rink = rinkName;
+    goToStep(3);
+  }
+
+  // Шаг 3
   function toggleCustomInput(stepNum) {
     let input = document.getElementById("custom" + stepNum);
     input.style.display = "block" === input.style.display ? "none" : "block";
     if ("block" === input.style.display) {
       input.focus();
       document.querySelectorAll("#step" + stepNum + " button:not(.next-btn)").forEach(b => b.style.background = "#dfe6e9");
-      if (2 === stepNum) answers.where = "";
       if (3 === stepNum) answers.when = "";
     }
-  }
-
-  function selectOption(stepNum, val, btnEl) {
-    document.getElementById("custom" + stepNum).style.display = "none";
-    document.getElementById("custom" + stepNum).value = "";
-    if (2 === stepNum) answers.where = val;
-    if (3 === stepNum) answers.when = val;
-    document.querySelectorAll("#step" + stepNum + " button:not(.next-btn)").forEach(b => b.style.background = "#dfe6e9");
-    btnEl.style.background = "#74b9ff";
-  }
-
-  function submitStep2() {
-    let customVal = document.getElementById("custom2").value.trim();
-    if (customVal) answers.where = customVal;
-    if (!answers.where) {
-      showCustomError("validation", null);
-      return;
-    }
-    // Переходим на встроенный сайт выбора катка
-    goToStep('rinks');
-  }
-
-  function selectRink(rinkName) {
-    answers.rink = rinkName;
-    goToStep(3);
   }
 
   function submitStep3() {
@@ -516,7 +481,6 @@
     goToStep('final');
 
     let summaryHtml = `
-      <strong>📍 Район:</strong> ${answers.where}<br>
       <strong>⛸️ Каток:</strong> ${answers.rink}<br>
       <strong>📅 Когда:</strong> ${answers.when}<br>
       <strong>🍽️ Трапеза:</strong> ${answers.willEat === 'Нет' ? 'Нет' : answers.food}
@@ -534,7 +498,6 @@
     const text = `📩 <b>Новый план прогулки от ${who}:</b>
 
 ✅ <b>Пойдешь кататься:</b> Да
-📍 <b>Район:</b> ${answers.where}
 ⛸️ <b>Выбранный каток:</b> ${answers.rink}
 📅 <b>Когда:</b> ${answers.when}
 ${foodLine}`;
