@@ -48,6 +48,9 @@
     min-height: 220px;
     margin-top: 15px;
   }
+  .btn-group.tall {
+    min-height: 310px;
+  }
   .btn-group.compact {
     min-height: auto;
   }
@@ -79,7 +82,7 @@
     white-space: nowrap;
   }
   .input-extra {
-    margin-top: 8px;
+    margin-top: 4px;
     padding: 12px;
     width: 100%;
     border: 2px solid #b2bec3;
@@ -89,7 +92,7 @@
     display: none;
   }
   .input-extra:focus { outline: none; border-color: #74b9ff; }
-  .next-btn { margin-top: 12px; background: #6c5ce7; color: white; }
+  .next-btn { margin-top: 8px; background: #6c5ce7; color: white; }
   .next-btn:hover { background: #5f27cd; }
 
   /* Стили встроенного каталога катков */
@@ -323,10 +326,13 @@
   <!-- Шаг 5: Куда пойдем трапезничать? -->
   <div class="step" id="step5">
     <h2>5) Куда пойдем трапезничать?</h2>
-    <div class="btn-group" id="group5">
+    <div class="btn-group tall" id="group5">
       <button type="button" onclick="finishQuiz('Мак (другое ПБО)')">Мак (другое ПБО)</button>
       <button type="button" onclick="finishQuiz('Куда-нибудь рядом')">Куда-нибудь рядом</button>
       <button type="button" onclick="finishQuiz('Возьмем с собой')">Возьмем с собой</button>
+      <button type="button" id="customBtn5" onclick="toggleCustomInput(5)">Свой вариант</button>
+      <input type="text" id="custom5" class="input-extra" placeholder="Впишите свой вариант...">
+      <button type="button" id="submitBtn5" class="next-btn" style="display:none;" onclick="submitStep5()">Отправить</button>
       <button type="button" class="evade-btn-rest" data-type="balance">Ресторан</button>
     </div>
   </div>
@@ -440,14 +446,27 @@
     goToStep(3);
   }
 
-  // Шаг 3
+  // Поле "Свой вариант" для шагов 3 и 5
   function toggleCustomInput(stepNum) {
     let input = document.getElementById("custom" + stepNum);
-    input.style.display = "block" === input.style.display ? "none" : "block";
-    if ("block" === input.style.display) {
+    let isOpening = input.style.display !== "block";
+    input.style.display = isOpening ? "block" : "none";
+
+    if (stepNum === 5) {
+      let submitBtn5 = document.getElementById("submitBtn5");
+      submitBtn5.style.display = isOpening ? "block" : "none";
+      document.getElementById("customBtn5").style.background = isOpening ? "#74b9ff" : "#dfe6e9";
+    }
+
+    if (isOpening) {
       input.focus();
-      document.querySelectorAll("#step" + stepNum + " button:not(.next-btn)").forEach(b => b.style.background = "#dfe6e9");
-      if (3 === stepNum) answers.when = "";
+      if (stepNum === 3) {
+        document.querySelectorAll("#step3 button:not(.next-btn)").forEach(b => b.style.background = "#dfe6e9");
+        answers.when = "";
+      }
+      if (stepNum === 5) {
+        answers.food = "";
+      }
     }
   }
 
@@ -459,6 +478,15 @@
       return;
     }
     goToStep(4);
+  }
+
+  function submitStep5() {
+    let customVal = document.getElementById("custom5").value.trim();
+    if (!customVal) {
+      showCustomError("validation", null);
+      return;
+    }
+    finishQuiz(customVal);
   }
 
   // Шаг 4: Пойдем ли трапезничать?
