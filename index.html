@@ -38,6 +38,12 @@
     margin-bottom: 20px;
     font-size: 1.35rem;
   }
+  .sub-note {
+    color: #636e72;
+    font-size: 0.92rem;
+    margin-top: -12px;
+    margin-bottom: 18px;
+  }
   .step { display: none; }
   .step.active { display: block; }
   .btn-group {
@@ -307,6 +313,7 @@
   <!-- Шаг 3 -->
   <div class="step" id="step3">
     <h2>3) Когда пойдем?</h2>
+    <p class="sub-note">(кроме 31 декабря, 1 и 2 января)</p>
     <div class="btn-group compact" id="group3">
       <button type="button" onclick="toggleCustomInput(3)">Свой вариант</button>
       <input type="text" id="custom3" class="input-extra" placeholder="Впишите свой вариант...">
