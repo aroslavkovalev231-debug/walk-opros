@@ -7,11 +7,11 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
   body {
-    font-family: 'Segoe UI', sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     background: linear-gradient(135deg, #74b9ff, #a29bfe);
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: flex-start;
     min-height: 100vh;
     margin: 0;
     padding: 20px;
@@ -20,18 +20,23 @@
   }
   .container {
     background: white;
-    padding: 30px;
+    padding: 26px;
     border-radius: 20px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-    max-width: 500px;
+    max-width: 540px;
     width: 100%;
     text-align: center;
     position: relative;
+    margin: auto 0;
+  }
+  .container.wide {
+    max-width: 960px;
   }
   h2 {
     color: #2d3436;
-    margin-bottom: 25px;
-    font-size: 1.4rem;
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 1.35rem;
   }
   .step { display: none; }
   .step.active { display: block; }
@@ -40,8 +45,11 @@
     flex-direction: column;
     gap: 12px;
     position: relative;
-    min-height: 280px;
-    margin-top: 20px;
+    min-height: 220px;
+    margin-top: 15px;
+  }
+  .btn-group.compact {
+    min-height: auto;
   }
   button {
     padding: 14px 20px;
@@ -57,10 +65,13 @@
     user-select: none;
     -webkit-user-select: none;
     -webkit-tap-highlight-color: transparent;
+    transition: background 0.15s, transform 0.1s;
   }
   button:hover { background: #b2bec3; }
   .btn-success { background: #2ecc71; color: white; }
   .btn-success:hover { background: #27ae60; }
+  .btn-danger { background: #ff7675; color: white; }
+  .btn-danger:hover { background: #e17055; }
   .evading {
     position: absolute !important;
     z-index: 10;
@@ -68,18 +79,159 @@
     white-space: nowrap;
   }
   .input-extra {
-    margin-top: 15px;
+    margin-top: 8px;
     padding: 12px;
     width: 100%;
     border: 2px solid #b2bec3;
-    border-radius: 10px;
+    border-radius: 12px;
     font-size: 1rem;
     box-sizing: border-box;
     display: none;
   }
   .input-extra:focus { outline: none; border-color: #74b9ff; }
-  .next-btn { margin-top: 20px; background: #6c5ce7; color: white; }
+  .next-btn { margin-top: 12px; background: #6c5ce7; color: white; }
   .next-btn:hover { background: #5f27cd; }
+
+  /* Стили встроенного каталога катков */
+  .rinks-controls {
+    background: #f8f9fa;
+    padding: 14px;
+    border-radius: 14px;
+    margin-bottom: 14px;
+    text-align: left;
+  }
+  .metro-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .metro-input {
+    flex: 1 1 200px;
+    padding: 10px 14px;
+    font-size: 0.95rem;
+    border: 2px solid #dfe6e9;
+    border-radius: 10px;
+    background: #fff;
+    box-sizing: border-box;
+  }
+  .metro-input:focus {
+    outline: none;
+    border-color: #0984e3;
+  }
+  .small-btn {
+    width: auto;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+  }
+  .small-btn.sort { background: #00b894; color: white; }
+  .small-btn.sort:hover { background: #00a383; }
+  .small-btn.reset { background: #dfe6e9; color: #2d3436; }
+  .metro-status {
+    font-size: 0.82rem;
+    color: #636e72;
+    margin-top: 8px;
+  }
+  .metro-status.ok { color: #00875a; font-weight: 600; }
+  .metro-status.err { color: #d63031; font-weight: 600; }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .filter-btn {
+    width: auto;
+    padding: 6px 12px;
+    border: 1.5px solid #dfe6e9;
+    background: #fff;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #636e72;
+  }
+  .filter-btn.active {
+    background: #0984e3;
+    border-color: #0984e3;
+    color: white;
+  }
+
+  .rinks-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 14px;
+    text-align: left;
+    max-height: 62vh;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+  .rink-card {
+    background: #ffffff;
+    border: 1.5px solid #dfe6e9;
+    border-radius: 14px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 6px;
+  }
+  .tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+  .tag-free { background: #e3fcef; color: #00875a; }
+  .tag-cond { background: #fff0b3; color: #974f0c; }
+  .tag-ice-art { background: #deebff; color: #0747a6; }
+  .tag-ice-nat { background: #eae6ff; color: #403294; }
+  .tag-dist { background: #6c5ce7; color: #ffffff; }
+
+  .rink-card h3 {
+    font-size: 1.05rem;
+    margin: 0 0 4px 0;
+    color: #2d3436;
+  }
+  .rink-addr {
+    font-size: 0.83rem;
+    color: #636e72;
+    margin-bottom: 8px;
+  }
+  .rink-details {
+    font-size: 0.84rem;
+    color: #2d3436;
+    line-height: 1.4;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .rink-tariffs {
+    background: #f1f2f6;
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    color: #2d3436;
+  }
+  .choose-rink-btn {
+    background: #0984e3;
+    color: white;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    margin-top: 4px;
+  }
+  .choose-rink-btn:hover {
+    background: #0652dd;
+  }
+
+  /* Модальное окно */
   .modal-overlay {
     position: fixed;
     top: 0; left: 0; width: 100%; height: 100%;
@@ -96,7 +248,7 @@
   .modal-overlay.active { opacity: 1; pointer-events: auto; }
   .modal-card {
     background: white;
-    padding: 30px;
+    padding: 28px;
     border-radius: 20px;
     max-width: 400px;
     width: 90%;
@@ -106,29 +258,31 @@
     transition: transform 0.3s ease;
   }
   .modal-overlay.active .modal-card { transform: scale(1); }
-  .modal-icon { font-size: 3rem; margin-bottom: 15px; display: inline-block; }
-  .modal-title { font-size: 1.2rem; font-weight: 700; color: #d63031; margin-bottom: 15px; }
-  .modal-text { color: #636e72; font-size: 0.95rem; line-height: 1.5; margin-bottom: 25px; }
+  .modal-icon { font-size: 3rem; margin-bottom: 12px; display: inline-block; }
+  .modal-title { font-size: 1.2rem; font-weight: 700; color: #d63031; margin-bottom: 12px; }
+  .modal-text { color: #636e72; font-size: 0.95rem; line-height: 1.5; margin-bottom: 22px; }
   .modal-btn { background: #ff7675; color: white; }
   .modal-btn:hover { background: #e17055; }
 </style>
 </head>
 <body>
 
-<div class="container">
+<div class="container" id="mainContainer">
+  <!-- Шаг 1 -->
   <div class="step active" id="step1">
-    <h2>1) Пойдешь гулять?</h2>
+    <h2>1) Пойдешь кататься на коньках?</h2>
     <div class="btn-group" id="group1">
-      <button type="button" class="btn-success" onclick="nextStep(1)">Да</button>
+      <button type="button" class="btn-success" onclick="goToStep(2)">Да</button>
       <button type="button" class="evade-btn" data-type="overload">Скорее всего да</button>
       <button type="button" class="evade-btn" data-type="overload">Скорее всего нет</button>
       <button type="button" class="evade-btn" data-type="overload">Нет</button>
     </div>
   </div>
 
+  <!-- Шаг 2 -->
   <div class="step" id="step2">
-    <h2>2) Где будем гулять?</h2>
-    <div class="btn-group" id="group2">
+    <h2>2) Где будем кататься?</h2>
+    <div class="btn-group compact" id="group2">
       <button type="button" onclick="selectOption(2,'В твоем районе',this)">В твоем районе</button>
       <button type="button" onclick="selectOption(2,'У меня на районе',this)">У меня на районе</button>
       <button type="button" onclick="toggleCustomInput(2)">Свой вариант</button>
@@ -137,20 +291,51 @@
     </div>
   </div>
 
+  <!-- Шаг 2.5: Каталог бесплатных катков -->
+  <div class="step" id="stepRinks">
+    <h2>❄️ Выберите каток из списка</h2>
+    <div class="rinks-controls">
+      <div class="metro-row">
+        <input type="text" id="metroInput" class="metro-input" list="metroStationsList" placeholder="🚇 Введите или выберите станцию метро">
+        <datalist id="metroStationsList"></datalist>
+        <button type="button" class="small-btn sort" onclick="applyMetroSort()">Ближайшие</button>
+        <button type="button" class="small-btn reset" onclick="resetMetroSort()">Сбросить</button>
+      </div>
+      <div class="metro-status" id="metroStatus">Укажите станцию метро, чтобы отсортировать катки от ближайшего к дальнему.</div>
+      <div class="filters">
+        <button type="button" class="filter-btn active" data-filter="all">Все катки</button>
+        <button type="button" class="filter-btn" data-filter="full-free">Бесплатно всегда</button>
+        <button type="button" class="filter-btn" data-filter="artificial">Искусственный лёд</button>
+        <button type="button" class="filter-btn" data-filter="rental">Есть прокат</button>
+        <button type="button" class="filter-btn" data-filter="cafe">Есть кафе</button>
+      </div>
+    </div>
+    <div class="rinks-grid" id="rinksGrid"></div>
+  </div>
+
+  <!-- Шаг 3 -->
   <div class="step" id="step3">
     <h2>3) Когда пойдем?</h2>
-    <div class="btn-group" id="group3">
-      <button type="button" onclick="selectOption(3,'Суббота',this)">Суббота</button>
-      <button type="button" onclick="selectOption(3,'Воскресенье',this)">Воскресенье</button>
+    <div class="btn-group compact" id="group3">
       <button type="button" onclick="toggleCustomInput(3)">Свой вариант</button>
       <input type="text" id="custom3" class="input-extra" placeholder="Впишите свой вариант...">
       <button type="button" class="next-btn" onclick="submitStep3()">Далее</button>
     </div>
   </div>
 
+  <!-- Шаг 4: Пойдем ли трапезничать? -->
   <div class="step" id="step4">
-    <h2>4) Куда пойдем трапезничать?</h2>
-    <div class="btn-group" id="group4">
+    <h2>4) Пойдем ли трапезничать?</h2>
+    <div class="btn-group compact" id="group4">
+      <button type="button" class="btn-success" onclick="answerEat(true)">Да</button>
+      <button type="button" class="btn-danger" onclick="answerEat(false)">Нет</button>
+    </div>
+  </div>
+
+  <!-- Шаг 5: Куда пойдем трапезничать? -->
+  <div class="step" id="step5">
+    <h2>5) Куда пойдем трапезничать?</h2>
+    <div class="btn-group" id="group5">
       <button type="button" onclick="finishQuiz('Мак (другое ПБО)')">Мак (другое ПБО)</button>
       <button type="button" onclick="finishQuiz('Куда-нибудь рядом')">Куда-нибудь рядом</button>
       <button type="button" onclick="finishQuiz('Возьмем с собой')">Возьмем с собой</button>
@@ -158,9 +343,10 @@
     </div>
   </div>
 
+  <!-- Финал -->
   <div class="step" id="stepFinal">
     <h2>🎉 План успешно составлен!</h2>
-    <p id="summary" style="font-size:1.1rem;line-height:1.6;color:#2d3436;text-align:left;background:#f1f2f6;padding:15px;border-radius:10px;"></p>
+    <p id="summary" style="font-size:1.05rem;line-height:1.65;color:#2d3436;text-align:left;background:#f1f2f6;padding:16px;border-radius:12px;"></p>
   </div>
 </div>
 
@@ -180,131 +366,711 @@
     tg.expand();
   }
 
-  let currentStep = 1, answers = { where: '', when: '', food: '' }, currentEvadingBtn = null;
+  let answers = {
+    where: '',
+    rink: '',
+    when: '',
+    willEat: '',
+    food: ''
+  };
+  let currentEvadingBtn = null;
 
-  function nextStep(e) {
-    document.getElementById(`step${e}`).classList.remove("active");
-    currentStep = e + 1;
-    if (currentStep <= 4) {
-      document.getElementById(`step${currentStep}`).classList.add("active");
+  function goToStep(stepId) {
+    document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
+    const container = document.getElementById('mainContainer');
+
+    if (stepId === 'rinks') {
+      container.classList.add('wide');
+      document.getElementById('stepRinks').classList.add('active');
+      renderRinks();
+    } else if (stepId === 'final') {
+      container.classList.remove('wide');
+      document.getElementById('stepFinal').classList.add('active');
     } else {
-      document.getElementById("stepFinal").classList.add("active");
+      container.classList.remove('wide');
+      document.getElementById('step' + stepId).classList.add('active');
     }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  function moveButton(e, t) {
-    if (!e.classList.contains("evading")) e.classList.add("evading");
-    let n = t.getBoundingClientRect(), o = e.getBoundingClientRect();
-    let a = n.width - o.width, c = n.height - o.height;
-    let d = Math.max(5, Math.min(Math.random() * a, a - 5));
-    let s = Math.max(5, Math.min(Math.random() * c, c - 5));
-    e.style.left = d + "px";
-    e.style.top = s + "px";
+  // Убегающие кнопки
+  function moveButton(btn, group) {
+    if (!btn.classList.contains("evading")) btn.classList.add("evading");
+    let gRect = group.getBoundingClientRect(), bRect = btn.getBoundingClientRect();
+    let maxW = Math.max(10, gRect.width - bRect.width);
+    let maxH = Math.max(10, gRect.height - bRect.height);
+    let left = Math.max(5, Math.min(Math.random() * maxW, maxW - 5));
+    let top = Math.max(5, Math.min(Math.random() * maxH, maxH - 5));
+    btn.style.left = left + "px";
+    btn.style.top = top + "px";
   }
 
-  function showCustomError(e, t) {
-    currentEvadingBtn = t;
-    let n = document.getElementById("errorModal"),
-        o = document.getElementById("modalIcon"),
-        a = document.getElementById("modalTitle"),
-        c = document.getElementById("modalText");
-    if ("overload" === e) {
-      o.innerText = "🤯";
-      a.innerText = "Сбой системы";
-      c.innerText = "Сайт перегружен из-за вашего слишком сильного желания погулять!";
-    } else if ("balance" === e) {
-      o.innerText = "💸";
-      a.innerText = "Ошибка оплаты";
-      c.innerText = "Нехватка баланса на счету знакомого.";
-    } else if ("validation" === e) {
-      o.innerText = "📍";
-      a.innerText = "Внимание";
-      c.innerText = "Пожалуйста, выберите вариант ответа или введите свой собственный!";
+  function showCustomError(type, btn) {
+    currentEvadingBtn = btn;
+    let modal = document.getElementById("errorModal"),
+        icon = document.getElementById("modalIcon"),
+        title = document.getElementById("modalTitle"),
+        text = document.getElementById("modalText");
+    if ("overload" === type) {
+      icon.innerText = "🤯";
+      title.innerText = "Сбой системы";
+      text.innerText = "Сайт перегружен из-за вашего слишком сильного желания погулять!";
+    } else if ("balance" === type) {
+      icon.innerText = "💸";
+      title.innerText = "Ошибка оплаты";
+      text.innerText = "Нехватка баланса на счету знакомого.";
+    } else if ("validation" === type) {
+      icon.innerText = "📍";
+      title.innerText = "Внимание";
+      text.innerText = "Пожалуйста, выберите вариант ответа или введите свой собственный!";
     }
-    n.classList.add("active");
+    modal.classList.add("active");
   }
 
   function closeModal() {
     document.getElementById("errorModal").classList.remove("active");
     if (currentEvadingBtn) {
-      let e = currentEvadingBtn.closest(".btn-group");
-      moveButton(currentEvadingBtn, e);
+      let group = currentEvadingBtn.closest(".btn-group");
+      moveButton(currentEvadingBtn, group);
     }
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    document.querySelectorAll(".evade-btn, .evade-btn-rest").forEach(e => {
-      let t = e.closest(".btn-group");
-      e.addEventListener("mouseover", () => { moveButton(e, t); });
-      e.addEventListener("pointerdown", ev => {
+    document.querySelectorAll(".evade-btn, .evade-btn-rest").forEach(btn => {
+      let group = btn.closest(".btn-group");
+      btn.addEventListener("mouseover", () => { moveButton(btn, group); });
+      btn.addEventListener("pointerdown", ev => {
         ev.preventDefault();
-        moveButton(e, ev.currentTarget.closest(".btn-group"));
-        let n = e.getAttribute("data-type");
-        setTimeout(() => { showCustomError(n, e); }, 80);
+        moveButton(btn, ev.currentTarget.closest(".btn-group"));
+        let type = btn.getAttribute("data-type");
+        setTimeout(() => { showCustomError(type, btn); }, 80);
       });
     });
   });
 
-  function toggleCustomInput(e) {
-    let t = document.getElementById("custom" + e);
-    t.style.display = "block" === t.style.display ? "none" : "block";
-    if ("block" === t.style.display) {
-      t.focus();
-      document.querySelectorAll("#step" + e + " button:not(.next-btn)").forEach(b => b.style.background = "#dfe6e9");
-      if (2 === e) answers.where = "";
-      if (3 === e) answers.when = "";
+  // Шаги 2 и 3
+  function toggleCustomInput(stepNum) {
+    let input = document.getElementById("custom" + stepNum);
+    input.style.display = "block" === input.style.display ? "none" : "block";
+    if ("block" === input.style.display) {
+      input.focus();
+      document.querySelectorAll("#step" + stepNum + " button:not(.next-btn)").forEach(b => b.style.background = "#dfe6e9");
+      if (2 === stepNum) answers.where = "";
+      if (3 === stepNum) answers.when = "";
     }
   }
 
-  function selectOption(e, t, n) {
-    document.getElementById("custom" + e).style.display = "none";
-    document.getElementById("custom" + e).value = "";
-    if (2 === e) answers.where = t;
-    if (3 === e) answers.when = t;
-    document.querySelectorAll("#step" + e + " button:not(.next-btn)").forEach(b => b.style.background = "#dfe6e9");
-    n.style.background = "#74b9ff";
+  function selectOption(stepNum, val, btnEl) {
+    document.getElementById("custom" + stepNum).style.display = "none";
+    document.getElementById("custom" + stepNum).value = "";
+    if (2 === stepNum) answers.where = val;
+    if (3 === stepNum) answers.when = val;
+    document.querySelectorAll("#step" + stepNum + " button:not(.next-btn)").forEach(b => b.style.background = "#dfe6e9");
+    btnEl.style.background = "#74b9ff";
   }
 
   function submitStep2() {
-    let e = document.getElementById("custom2").value.trim();
-    if (e) answers.where = e;
+    let customVal = document.getElementById("custom2").value.trim();
+    if (customVal) answers.where = customVal;
     if (!answers.where) {
       showCustomError("validation", null);
       return;
     }
-    nextStep(2);
+    // Переходим на встроенный сайт выбора катка
+    goToStep('rinks');
+  }
+
+  function selectRink(rinkName) {
+    answers.rink = rinkName;
+    goToStep(3);
   }
 
   function submitStep3() {
-    let e = document.getElementById("custom3").value.trim();
-    if (e) answers.when = e;
+    let customVal = document.getElementById("custom3").value.trim();
+    if (customVal) answers.when = customVal;
     if (!answers.when) {
       showCustomError("validation", null);
       return;
     }
-    nextStep(3);
+    goToStep(4);
   }
 
-  function finishQuiz(e) {
-    answers.food = e;
-    document.getElementById("step4").classList.remove("active");
-    document.getElementById("stepFinal").classList.add("active");
-    document.getElementById("summary").innerHTML = `<strong>📍 Где:</strong> ${answers.where}<br><strong>📅 Когда:</strong> ${answers.when}<br><strong>🍕 Трапеза:</strong> ${answers.food}`;
+  // Шаг 4: Пойдем ли трапезничать?
+  function answerEat(willEat) {
+    if (!willEat) {
+      answers.willEat = 'Нет';
+      answers.food = '';
+      finishQuiz(null);
+    } else {
+      answers.willEat = 'Да';
+      goToStep(5);
+    }
+  }
+
+  // Финал и отправка админам
+  function finishQuiz(foodPlace) {
+    if (foodPlace) {
+      answers.food = foodPlace;
+    }
+
+    goToStep('final');
+
+    let summaryHtml = `
+      <strong>📍 Район:</strong> ${answers.where}<br>
+      <strong>⛸️ Каток:</strong> ${answers.rink}<br>
+      <strong>📅 Когда:</strong> ${answers.when}<br>
+      <strong>🍽️ Трапеза:</strong> ${answers.willEat === 'Нет' ? 'Нет' : answers.food}
+    `;
+    document.getElementById("summary").innerHTML = summaryHtml;
 
     const u = tg && tg.initDataUnsafe ? tg.initDataUnsafe.user : null;
     const who = u ? (u.username ? `@${u.username}` : `${u.first_name} (ID: ${u.id})`) : 'Пользователь';
+
+    let foodLine = answers.willEat === 'Нет'
+      ? `🍽️ <b>Пойдем трапезничать:</b> Нет`
+      : `🍽️ <b>Пойдем трапезничать:</b> Да
+🍕 <b>Куда трапезничать:</b> ${answers.food}`;
+
     const text = `📩 <b>Новый план прогулки от ${who}:</b>
 
-✅ <b>Пойдешь гулять:</b> Да
-📍 <b>Где:</b> ${answers.where}
+✅ <b>Пойдешь кататься:</b> Да
+📍 <b>Район:</b> ${answers.where}
+⛸️ <b>Выбранный каток:</b> ${answers.rink}
 📅 <b>Когда:</b> ${answers.when}
-🍕 <b>Трапеза:</b> ${answers.food}`;
+${foodLine}`;
 
     fetch("https://api.telegram.org/bot9295347883:AAEeVERQJ7HLZortfon1cNiiLJiPB_ulWIw/sendMessage", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ chat_id: 1906000901, text: text, parse_mode: "HTML" })
+    }).finally(() => {
+      if (answers.willEat === 'Нет' && tg) {
+        setTimeout(() => { tg.close(); }, 1800);
+      }
     });
+  }
+
+  // === Данные и логика встроенного справочника катков ===
+  const metroStations = {
+    "Авиамоторная": [55.7519, 37.7174],
+    "Автозаводская": [55.7066, 37.6570],
+    "Академическая": [55.6871, 37.5734],
+    "Александровский сад": [55.7523, 37.6088],
+    "Алексеевская": [55.8078, 37.6387],
+    "Алтуфьево": [55.8990, 37.5873],
+    "Аннино": [55.5828, 37.5966],
+    "Арбатская": [55.7521, 37.6016],
+    "Аэропорт": [55.8004, 37.5329],
+    "Бабушкинская": [55.8706, 37.6645],
+    "Багратионовская": [55.7438, 37.4977],
+    "Баррикадная": [55.7608, 37.5813],
+    "Бауманская": [55.7724, 37.6790],
+    "Беговая": [55.7735, 37.5455],
+    "Беломорская": [55.8650, 37.4764],
+    "Белорусская": [55.7774, 37.5821],
+    "Беляево": [55.6428, 37.5261],
+    "Бибирево": [55.8839, 37.6030],
+    "Библиотека имени Ленина": [55.7512, 37.6101],
+    "Борисово": [55.6334, 37.7437],
+    "Боровицкая": [55.7505, 37.6091],
+    "Ботанический сад": [55.8446, 37.6383],
+    "Братиславская": [55.6595, 37.7505],
+    "Бульвар Дмитрия Донского": [55.5682, 37.5769],
+    "Бульвар Рокоссовского": [55.8148, 37.7342],
+    "Бунинская аллея": [55.5380, 37.5158],
+    "Варшавская": [55.6533, 37.6195],
+    "ВДНХ": [55.8218, 37.6411],
+    "Верхние Лихоборы": [55.8562, 37.5613],
+    "Владыкино": [55.8467, 37.5925],
+    "Водный стадион": [55.8398, 37.4865],
+    "Войковская": [55.8189, 37.4980],
+    "Волгоградский проспект": [55.7255, 37.6852],
+    "Волжская": [55.6910, 37.7531],
+    "Волоколамская": [55.8355, 37.3822],
+    "Воробьёвы горы": [55.7103, 37.5586],
+    "Выставочная": [55.7502, 37.5426],
+    "Выхино": [55.7156, 37.8180],
+    "Дегунино (МЦД)": [55.8655, 37.5732],
+    "Динамо": [55.7897, 37.5582],
+    "Дмитровская": [55.8080, 37.5817],
+    "Добрынинская": [55.7289, 37.6225],
+    "Домодедовская": [55.6108, 37.7172],
+    "Достоевская": [55.7816, 37.6139],
+    "Дубровка": [55.7181, 37.6761],
+    "Жулебино": [55.6855, 37.8563],
+    "Зябликово": [55.6124, 37.7453],
+    "Измайловская": [55.7878, 37.7815],
+    "Калужская": [55.6567, 37.5401],
+    "Кантемировская": [55.6358, 37.6562],
+    "Каховская": [55.6531, 37.5973],
+    "Каширская": [55.6551, 37.6487],
+    "Киевская": [55.7431, 37.5655],
+    "Китай-город": [55.7544, 37.6338],
+    "Кожуховская": [55.7062, 37.6854],
+    "Коломенская": [55.6785, 37.6638],
+    "Коммунарка": [55.5602, 37.4685],
+    "Комсомольская": [55.7757, 37.6556],
+    "Коньково": [55.6335, 37.5189],
+    "Красногвардейская": [55.6137, 37.7447],
+    "Краснопресненская": [55.7604, 37.5771],
+    "Красносельская": [55.7801, 37.6661],
+    "Красные Ворота": [55.7683, 37.6478],
+    "Кропоткинская": [55.7449, 37.6035],
+    "Крылатское": [55.7568, 37.4081],
+    "Кузнецкий Мост": [55.7615, 37.6244],
+    "Кузьминки": [55.7055, 37.7657],
+    "Кунцевская": [55.7307, 37.4459],
+    "Курская": [55.7586, 37.6598],
+    "Кутузовская": [55.7405, 37.5341],
+    "Ленинский проспект": [55.7068, 37.5849],
+    "Лермонтовский проспект": [55.7017, 37.8525],
+    "Лианозово": [55.8975, 37.5446],
+    "Лубянка": [55.7597, 37.6251],
+    "Люблино": [55.6758, 37.7618],
+    "Марк (МЦД)": [55.9045, 37.5389],
+    "Марксистская": [55.7411, 37.6565],
+    "Марьина Роща": [55.7937, 37.6162],
+    "Марьино": [55.6500, 37.7431],
+    "Маяковская": [55.7698, 37.5963],
+    "Медведково": [55.8881, 37.6616],
+    "Менделеевская": [55.7819, 37.5991],
+    "Митино": [55.8457, 37.3612],
+    "Молодёжная": [55.7414, 37.4170],
+    "Нагатинская": [55.6834, 37.6225],
+    "Нагорная": [55.6724, 37.6108],
+    "Нахимовский проспект": [55.6624, 37.6053],
+    "Новогиреево": [55.7522, 37.8146],
+    "Новокосино": [55.7451, 37.8641],
+    "Новокузнецкая": [55.7424, 37.6292],
+    "Новослободская": [55.7796, 37.6012],
+    "Новые Черёмушки": [55.6701, 37.5545],
+    "Октябрьская": [55.7290, 37.6114],
+    "Октябрьское Поле": [55.7936, 37.4935],
+    "Окружная": [55.8465, 37.5714],
+    "Ольховая": [55.5686, 37.4593],
+    "Орехово": [55.6132, 37.6948],
+    "Отрадное": [55.8635, 37.6048],
+    "Охотный Ряд": [55.7572, 37.6167],
+    "Павелецкая": [55.7297, 37.6387],
+    "Парк культуры": [55.7352, 37.5931],
+    "Парк Победы": [55.7365, 37.5168],
+    "Партизанская": [55.7884, 37.7478],
+    "Первомайская": [55.7944, 37.7994],
+    "Перово": [55.7510, 37.7842],
+    "Петровский парк": [55.7923, 37.5572],
+    "Петровско-Разумовская": [55.8366, 37.5745],
+    "Печатники": [55.6934, 37.7275],
+    "Пионерская": [55.7360, 37.4671],
+    "Планерная": [55.8606, 37.4363],
+    "Площадь Ильича": [55.7471, 37.6807],
+    "Площадь Революции": [55.7566, 37.6224],
+    "Полежаевская": [55.7772, 37.5178],
+    "Полянка": [55.7368, 37.6186],
+    "Пражская": [55.6121, 37.6045],
+    "Преображенская площадь": [55.7963, 37.7151],
+    "Пролетарская": [55.7315, 37.6669],
+    "Проспект Вернадского": [55.6765, 37.5060],
+    "Проспект Мира": [55.7818, 37.6332],
+    "Профсоюзная": [55.6777, 37.5626],
+    "Пушкинская": [55.7656, 37.6042],
+    "Пыхтино": [55.6256, 37.2981],
+    "Пятницкое шоссе": [55.8562, 37.3541],
+    "Раменки": [55.6970, 37.4988],
+    "Рассказовка": [55.6341, 37.3350],
+    "Речной вокзал": [55.8549, 37.4761],
+    "Рижская": [55.7925, 37.6361],
+    "Римская": [55.7470, 37.6799],
+    "Ростокино (МЦК)": [55.8398, 37.6685],
+    "Рязанский проспект": [55.7159, 37.7933],
+    "Савёловская": [55.7940, 37.5872],
+    "Свиблово": [55.8554, 37.6527],
+    "Севастопольская": [55.6507, 37.5986],
+    "Селигерская": [55.8665, 37.5471],
+    "Семёновская": [55.7831, 37.7193],
+    "Серпуховская": [55.7265, 37.6246],
+    "Славянский бульвар": [55.7295, 37.4709],
+    "Смоленская": [55.7477, 37.5838],
+    "Сокол": [55.8056, 37.5153],
+    "Сокольники": [55.7893, 37.6799],
+    "Солнцево": [55.6496, 37.3912],
+    "Спартак": [55.8183, 37.4352],
+    "Спортивная": [55.7224, 37.5620],
+    "Сретенский бульвар": [55.7661, 37.6357],
+    "Строгино": [55.8038, 37.4024],
+    "Студенческая": [55.7388, 37.5484],
+    "Сухаревская": [55.7723, 37.6329],
+    "Сходненская": [55.8492, 37.4407],
+    "Таганская": [55.7424, 37.6532],
+    "Тверская": [55.7653, 37.6039],
+    "Театральная": [55.7578, 37.6190],
+    "Текстильщики": [55.7088, 37.7312],
+    "Телецентр (Монорельс)": [55.8217, 37.6088],
+    "Тёплый Стан": [55.6187, 37.5059],
+    "Тимирязевская": [55.8184, 37.5757],
+    "Третьяковская": [55.7407, 37.6256],
+    "Тропарёво": [55.6459, 37.4725],
+    "Трубная": [55.7677, 37.6219],
+    "Тульская": [55.7096, 37.6226],
+    "Тургеневская": [55.7654, 37.6367],
+    "Тушинская": [55.8258, 37.4362],
+    "Улица 1905 года": [55.7639, 37.5622],
+    "Улица Академика Янгеля": [55.5958, 37.6007],
+    "Улица Горчакова": [55.5418, 37.5313],
+    "Улица Дмитриевского": [55.7103, 37.8794],
+    "Улица Скобелевская": [55.5481, 37.5546],
+    "Улица Старокачаловская": [55.5690, 37.5762],
+    "Университет": [55.6932, 37.5345],
+    "Филёвский парк": [55.7395, 37.4833],
+    "Фили": [55.7468, 37.5140],
+    "Физтех": [55.9214, 37.5461],
+    "Фонвизинская": [55.8228, 37.5871],
+    "Фрунзенская": [55.7275, 37.5804],
+    "Ховрино": [55.8777, 37.4877],
+    "Хорошёвская": [55.7764, 37.5191],
+    "Царицыно": [55.6201, 37.6694],
+    "Цветной бульвар": [55.7717, 37.6205],
+    "ЦСКА": [55.7865, 37.5351],
+    "Черкизовская": [55.8038, 37.7448],
+    "Чертановская": [55.6405, 37.6061],
+    "Чеховская": [55.7657, 37.6085],
+    "Чистые пруды": [55.7649, 37.6388],
+    "Чкаловская": [55.7559, 37.6593],
+    "Шаболовская": [55.7188, 37.6078],
+    "Шелепиха": [55.7575, 37.5256],
+    "Шипиловская": [55.6216, 37.7437],
+    "Шоссе Энтузиастов": [55.7581, 37.7517],
+    "Щёлковская": [55.8099, 37.7988],
+    "Щукинская": [55.8086, 37.4663],
+    "Электрозаводская": [55.7821, 37.7053],
+    "Юго-Западная": [55.6631, 37.4829],
+    "Южная": [55.6224, 37.6090],
+    "Ясенево": [55.6053, 37.5334],
+    "Яхромская": [55.8797, 37.5453]
+  };
+
+  const rinks = [
+    {
+      name: "Каток в парке «Ангарские пруды»",
+      district: "САО, м. Яхромская / Селигерская / Лианозово",
+      address: "ул. Софьи Ковалевской, вл. 1/1",
+      lat: 55.8768,
+      lon: 37.5335,
+      freeType: "full-free",
+      freeLabel: "Бесплатно всегда",
+      iceType: "artificial",
+      iceLabel: "Искусственный лёд",
+      schedule: "Вт–Пт: 10:00–21:45; Сб–Вс: 13:00–21:45 (Пн — выходной)",
+      hasRental: true,
+      hasCafe: true,
+      tariffs: "Вход: 0 ₽. Прокат: 400 ₽/1 ч, 500 ₽/2 ч, 700 ₽ (вечер). Залог: 3 000 ₽ наличными."
+    },
+    {
+      name: "Каток в парке «Останкино»",
+      district: "СВАО, м. ВДНХ / Телецентр",
+      address: "1-я Останкинская ул., д. 5",
+      lat: 55.8258,
+      lon: 37.6145,
+      freeType: "full-free",
+      freeLabel: "Бесплатно всегда",
+      iceType: "artificial",
+      iceLabel: "Искусственный лёд",
+      schedule: "Вт–Пт: 10:00–21:45; Сб–Вс: 13:00–21:45 (Пн — выходной)",
+      hasRental: true,
+      hasCafe: true,
+      tariffs: "Вход: 0 ₽. Прокат: 400 ₽/1 ч, 500 ₽/2 ч, 700 ₽ (вечер). Залог: 3 000 ₽ наличными."
+    },
+    {
+      name: "ГУМ-Каток на Красной площади",
+      district: "ЦАО, м. Охотный Ряд / Площадь Революции",
+      address: "Красная площадь, д. 3",
+      lat: 55.7544,
+      lon: 37.6208,
+      freeType: "cond-free",
+      freeLabel: "Бесплатно по утрам (Пн–Пт)",
+      iceType: "artificial",
+      iceLabel: "Искусственный лёд",
+      schedule: "Бесплатные утренние сеансы Пн–Пт: 09:00, 10:30, 12:00, 13:30",
+      hasRental: true,
+      hasCafe: true,
+      tariffs: "Вход: 0 ₽ утром в будни (далее 900–1 000 ₽). Прокат: 700 ₽ (взр.), 350 ₽ (дет.). Залог: 2 000 ₽ или документ."
+    },
+    {
+      name: "Каток «Гигант» в парке «Сокольники»",
+      district: "ВАО, м. Сокольники",
+      address: "ул. Сокольнический Вал, д. 1, стр. 1",
+      lat: 55.7985,
+      lon: 37.6752,
+      freeType: "full-free",
+      freeLabel: "Бесплатно всегда",
+      iceType: "natural",
+      iceLabel: "Натуральный лёд",
+      schedule: "Ежедневно: 10:00–22:00 (при устойчивом минусе)",
+      hasRental: true,
+      hasCafe: true,
+      tariffs: "Вход: 0 ₽. Прокат в парке: от 400–500 ₽/час + залог 2 000 ₽ или документ."
+    },
+    {
+      name: "Каток в парке «Яуза» — Певческое поле",
+      district: "СВАО, м. Свиблово / Бабушкинская",
+      address: "ул. Заповедная, д. 28",
+      lat: 55.8628,
+      lon: 37.6485,
+      freeType: "full-free",
+      freeLabel: "Бесплатно всегда",
+      iceType: "artificial",
+      iceLabel: "Искусственный лёд",
+      schedule: "Ежедневно: 10:00–22:00 (в выходные до 23:00)",
+      hasRental: true,
+      hasCafe: true,
+      tariffs: "Вход: 0 ₽. Прокат: 450 ₽/1 ч, 700 ₽/2 ч. Заточка: 500 ₽. Залог: 2 000 ₽ или документ."
+    },
+    {
+      name: "Каток в парке «Яуза» — Юрловский проезд",
+      district: "СВАО, м. Отрадное / Бибирево",
+      address: "Юрловский проезд, вл. 8",
+      lat: 55.8758,
+      lon: 37.6198,
+      freeType: "full-free",
+      freeLabel: "Бесплатно всегда",
+      iceType: "artificial",
+      iceLabel: "Искусственный лёд",
+      schedule: "Ежедневно: 10:00–22:00 (в выходные до 23:00)",
+      hasRental: true,
+      hasCafe: true,
+      tariffs: "Вход: 0 ₽. Прокат: 450 ₽/1 ч, 700 ₽/2 ч. Хранение: 200 ₽/ч. Залог: 2 000 ₽ или права/СНИЛС."
+    },
+    {
+      name: "Каток в парке «Яуза» — Лазоревый проезд",
+      district: "СВАО, м. Ботанический сад / Свиблово",
+      address: "Лазоревый проезд, напротив д. 16",
+      lat: 55.8475,
+      lon: 37.6448,
+      freeType: "full-free",
+      freeLabel: "Бесплатно всегда",
+      iceType: "artificial",
+      iceLabel: "Искусственный лёд",
+      schedule: "Будни: 10:00–22:00; Выходные: 10:00–23:00",
+      hasRental: true,
+      hasCafe: false,
+      tariffs: "Вход: 0 ₽. Прокат: 450 ₽/1 ч, 700 ₽/2 ч. Залог: 2 000 ₽ или документ. Кафе внутри нет."
+    },
+    {
+      name: "Каток на Чистых прудах",
+      district: "ЦАО, м. Чистые пруды / Тургеневская",
+      address: "Чистопрудный бульвар (акватория пруда)",
+      lat: 55.7623,
+      lon: 37.6435,
+      freeType: "full-free",
+      freeLabel: "Бесплатно всегда",
+      iceType: "natural",
+      iceLabel: "Натуральный лёд",
+      schedule: "Круглосуточно (в морозную погоду)",
+      hasRental: true,
+      hasCafe: true,
+      tariffs: "Вход: 0 ₽. Прокат на берегу: от 400–500 ₽/час + залог. Рядом много кофеен."
+    },
+    {
+      name: "Каток в парке «Пыхтино»",
+      district: "НАО, м. Пыхтино",
+      address: "пос. Внуковское, парк «Пыхтино»",
+      lat: 55.6248,
+      lon: 37.3025,
+      freeType: "full-free",
+      freeLabel: "Бесплатно (по регистрации)",
+      iceType: "artificial",
+      iceLabel: "Искусственный лёд",
+      schedule: "Ежедневно по сеансам: 10:00–22:00",
+      hasRental: true,
+      hasCafe: true,
+      tariffs: "Вход: 0 ₽ (бесплатный билет через «Мосбилет»). Прокат: от 350–450 ₽/сеанс."
+    },
+    {
+      name: "Каток в Коммунарке (у Конторского пруда)",
+      district: "НАО, м. Коммунарка / Ольховая",
+      address: "пос. Коммунарка, за Конторским прудом",
+      lat: 55.5681,
+      lon: 37.4792,
+      freeType: "full-free",
+      freeLabel: "Бесплатно (по регистрации)",
+      iceType: "artificial",
+      iceLabel: "Искусственный лёд",
+      schedule: "Ежедневно по сеансам: 10:00–22:00",
+      hasRental: true,
+      hasCafe: true,
+      tariffs: "Вход: 0 ₽ (бесплатный билет через «Мосбилет»). Прокат: от 350–450 ₽."
+    },
+    {
+      name: "Каток в парке «Дубки»",
+      district: "САО, м. Тимирязевская",
+      address: "ул. Немчинова, д. 12",
+      lat: 55.8178,
+      lon: 37.5642,
+      freeType: "full-free",
+      freeLabel: "Бесплатно со своими коньками",
+      iceType: "artificial",
+      iceLabel: "Искусственный лёд",
+      schedule: "Ежедневно: 10:00–22:00",
+      hasRental: true,
+      hasCafe: true,
+      tariffs: "Вход: 0 ₽ в свободные часы со своими коньками. Прокат: от 350–400 ₽/час."
+    },
+    {
+      name: "Дворовый каток с искусственным льдом (ближайший)",
+      district: "Все округа Москвы",
+      address: "Районная площадка рядом с домом",
+      lat: null,
+      lon: null,
+      freeType: "full-free",
+      freeLabel: "Бесплатно всегда",
+      iceType: "artificial",
+      iceLabel: "Искусственный лёд",
+      schedule: "Ежедневно: 10:00–22:00",
+      hasRental: false,
+      hasCafe: false,
+      tariffs: "Вход, тёплая раздевалка и туалет: 0 ₽. Проката и кафе нет."
+    }
+  ];
+
+  let currentFilter = 'all';
+  let selectedMetro = null;
+
+  const metroStationsList = document.getElementById('metroStationsList');
+  Object.keys(metroStations).sort().forEach(station => {
+    const opt = document.createElement('option');
+    opt.value = station;
+    metroStationsList.appendChild(opt);
+  });
+
+  function getDistanceKm(lat1, lon1, lat2, lon2) {
+    const R = 6371;
+    const dLat = (lat2 - lat1) * Math.PI / 180;
+    const dLon = (lon2 - lon1) * Math.PI / 180;
+    const a =
+      Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+      Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+
+  function findStation(query) {
+    const clean = query.trim().toLowerCase().replace(/^м\.?\s+/, '');
+    if (clean.length < 2) return null;
+    for (const [name, coords] of Object.entries(metroStations)) {
+      if (name.toLowerCase() === clean) return { name, coords };
+    }
+    for (const [name, coords] of Object.entries(metroStations)) {
+      if (name.toLowerCase().startsWith(clean)) return { name, coords };
+    }
+    for (const [name, coords] of Object.entries(metroStations)) {
+      if (name.toLowerCase().includes(clean)) return { name, coords };
+    }
+    return null;
+  }
+
+  function applyMetroSort() {
+    const input = document.getElementById('metroInput');
+    const status = document.getElementById('metroStatus');
+    const found = findStation(input.value);
+    if (!found) {
+      status.className = 'metro-status err';
+      status.textContent = 'Станция метро не найдена. Выберите станцию из списка.';
+      return;
+    }
+    selectedMetro = found;
+    input.value = found.name;
+    status.className = 'metro-status ok';
+    status.textContent = `Отсортировано по близости к м. ${found.name}`;
+    renderRinks();
+  }
+
+  function resetMetroSort() {
+    selectedMetro = null;
+    document.getElementById('metroInput').value = '';
+    const status = document.getElementById('metroStatus');
+    status.className = 'metro-status';
+    status.textContent = 'Укажите станцию метро, чтобы отсортировать катки от ближайшего к дальнему.';
+    renderRinks();
+  }
+
+  document.getElementById('metroInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      applyMetroSort();
+    }
+  });
+  document.getElementById('metroInput').addEventListener('change', () => {
+    if (findStation(document.getElementById('metroInput').value)) {
+      applyMetroSort();
+    }
+  });
+
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentFilter = btn.dataset.filter;
+      renderRinks();
+    });
+  });
+
+  function renderRinks() {
+    const grid = document.getElementById('rinksGrid');
+    let filtered = rinks.filter(rink => {
+      if (currentFilter === 'full-free') return rink.freeType === 'full-free';
+      if (currentFilter === 'artificial') return rink.iceType === 'artificial';
+      if (currentFilter === 'rental') return rink.hasRental === true;
+      if (currentFilter === 'cafe') return rink.hasCafe === true;
+      return true;
+    }).map(rink => {
+      let distance = null;
+      if (selectedMetro && rink.lat !== null && rink.lon !== null) {
+        distance = getDistanceKm(selectedMetro.coords[0], selectedMetro.coords[1], rink.lat, rink.lon);
+      }
+      return { ...rink, distance };
+    });
+
+    if (selectedMetro) {
+      filtered.sort((a, b) => {
+        if (a.distance === null && b.distance === null) return 0;
+        if (a.distance === null) return 1;
+        if (b.distance === null) return -1;
+        return a.distance - b.distance;
+      });
+    }
+
+    if (filtered.length === 0) {
+      grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:#636e72;padding:20px;">По выбранным фильтрам катков не найдено.</p>`;
+      return;
+    }
+
+    grid.innerHTML = filtered.map(rink => {
+      const distBadge = rink.distance !== null
+        ? `<span class="tag tag-dist">🚇 ~${rink.distance.toFixed(1)} км от м. ${selectedMetro.name}</span>`
+        : '';
+      const safeName = rink.name.replace(/'/g, "\'");
+
+      return `
+        <div class="rink-card">
+          <div>
+            <div class="tags">
+              ${distBadge}
+              <span class="tag ${rink.freeType === 'full-free' ? 'tag-free' : 'tag-cond'}">${rink.freeLabel}</span>
+              <span class="tag ${rink.iceType === 'artificial' ? 'tag-ice-art' : 'tag-ice-nat'}">${rink.iceLabel}</span>
+            </div>
+            <h3>${rink.name}</h3>
+            <div class="rink-addr">📍 ${rink.address} (${rink.district})</div>
+            <div class="rink-details">
+              <div>🕒 <strong>График:</strong> ${rink.schedule}</div>
+              <div>⛸️ <strong>Прокат:</strong> ${rink.hasRental ? 'Есть' : 'Нет'} | ☕ <strong>Кафе:</strong> ${rink.hasCafe ? 'Есть' : 'Нет'}</div>
+            </div>
+          </div>
+          <div>
+            <div class="rink-tariffs">💳 ${rink.tariffs}</div>
+            <button type="button" class="choose-rink-btn" onclick="selectRink('${safeName}')">Выбрать этот каток</button>
+          </div>
+        </div>
+      `;
+    }).join('');
   }
 </script>
 </body>
